@@ -8,28 +8,11 @@ import type { TenantView } from '@audako/core';
 export const DEFAULT_TENANT_ICON = 'mat-domain';
 
 /**
- * Platform language tag per bare language, the four languages tenant texts are translated into
- * (the main UI's AvailableEntityFieldLanguages). Components often run with `de`/`en` from
- * `<html lang>`, the translations are keyed by full tags.
- */
-const TENANT_TEXT_LANGUAGES: Record<string, string> = {
-  de: 'de-DE',
-  en: 'en-GB',
-  fr: 'fr-FR',
-  es: 'es-ES',
-};
-
-/** Language tag to look a tenant text up with: a full tag as is, a bare language mapped onto its platform tag. */
-export function tenantTextLanguage(locale: string): string {
-  return locale?.includes('-') ? locale : (TENANT_TEXT_LANGUAGES[locale?.toLowerCase()] ?? locale);
-}
-
-/**
- * Display text of a tenant's Name/Description, same rule as the main UI's resolveTenantText:
- * the translation of the language, else `Value`; no fallback to another language.
+ * Display text of a tenant's Name/Description, same rule as the main UI: the translation of the
+ * language, else `Value`. A bare locale (`de`) is mapped onto its platform tag (`de-DE`) by core.
  */
 export function resolveTenantText(text: TranslatableText | string | null | undefined, locale: string): string {
-  return TranslatableText.resolve(text, tenantTextLanguage(locale));
+  return TranslatableText.resolve(text, locale);
 }
 
 export function resolveTenantIcon(tenant: TenantView): string {
