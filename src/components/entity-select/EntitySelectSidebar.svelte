@@ -8,6 +8,7 @@ import { EntitySelectSelectionStore, EntitySelectTypeStore } from './entity-sele
 import EntitySelectTreeNode from './EntitySelectTreeNode.svelte';
 import Checkbox from '../../shared/components/checkbox/Checkbox.svelte';
 import { useI18n } from '../../i18n/i18n.svelte';
+import { resolveTenantText } from '../tenant-select/tenant-view-utils';
 
 let httpService: EntityHttpService = resolveService(EntityHttpService);
 let nameService: EntityNameService = resolveService(EntityNameService);
@@ -134,7 +135,7 @@ onDestroy(() => {
         <span class="material-symbols-rounded tenant-icon">domain</span>
         <div class="tenant-text">
           <div class="tenant-label">{i18n.t('entitySelect.tenant')}</div>
-          <div class="tenant-name">{selectedTenant?.Name ?? ''}</div>
+          <div class="tenant-name">{resolveTenantText(selectedTenant?.Name, i18n.locale)}</div>
         </div>
         <span class="material-symbols-rounded tenant-icon">unfold_more</span>
       </button>

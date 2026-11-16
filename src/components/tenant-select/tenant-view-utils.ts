@@ -1,3 +1,4 @@
+import { TranslatableText } from '@audako/core';
 import type { TenantView } from '@audako/core';
 
 /**
@@ -5,6 +6,31 @@ import type { TenantView } from '@audako/core';
  * tenant has no custom icon. Same default as the main UI's adk-tenant-card.
  */
 export const DEFAULT_TENANT_ICON = 'mat-domain';
+
+/**
+ * Platform language tag per bare language, the four languages tenant texts are translated into
+ * (the main UI's AvailableEntityFieldLanguages). Components often run with `de`/`en` from
+ * `<html lang>`, the translations are keyed by full tags.
+ */
+const TENANT_TEXT_LANGUAGES: Record<string, string> = {
+  de: 'de-DE',
+  en: 'en-GB',
+  fr: 'fr-FR',
+  es: 'es-ES',
+};
+
+/** Language tag to look a tenant text up with: a full tag as is, a bare language mapped onto its platform tag. */
+export function tenantTextLanguage(locale: string): string {
+  return locale?.includes('-') ? locale : (TENANT_TEXT_LANGUAGES[locale?.toLowerCase()] ?? locale);
+}
+
+/**
+ * Display text of a tenant's Name/Description, same rule as the main UI's resolveTenantText:
+ * the translation of the language, else `Value`; no fallback to another language.
+ */
+export function resolveTenantText(text: TranslatableText | string | null | undefined, locale: string): string {
+  return TranslatableText.resolve(text, tenantTextLanguage(locale));
+}
 
 export function resolveTenantIcon(tenant: TenantView): string {
   return tenant?.ApplicationSettings?.AdditionalSettings?.['Icon'] || DEFAULT_TENANT_ICON;

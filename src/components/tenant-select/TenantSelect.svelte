@@ -1,12 +1,12 @@
 <script lang="ts">
-import { TenantHttpService, TenantView } from '@audako/core';
+import { TenantHttpService, TenantView, TranslatableText } from '@audako/core';
 import { debounceTime, distinctUntilChanged, Subject, takeUntil } from 'rxjs';
 import { onDestroy } from 'svelte';
 
 import IconButton from '../../shared/components/icon-button/IconButton.svelte';
 import { useI18n } from '../../i18n/i18n.svelte';
 import { resolveService } from '../../utils/service-functions';
-import { resolveTenantIcon, sortTenantsByPosition, toMaterialLigature } from './tenant-view-utils';
+import { resolveTenantIcon, resolveTenantText, sortTenantsByPosition, toMaterialLigature } from './tenant-view-utils';
 
 // Matches the main UI's tenant browser (adk-tenant-browser).
 const SEARCH_DEBOUNCE_MS = 300;
@@ -57,7 +57,7 @@ async function setupBrowser(): Promise<void> {
   tenantPath = [
     new TenantView({
       Id: 'start',
-      Name: 'Start',
+      Name: new TranslatableText('Start'),
     }),
   ];
 
@@ -157,7 +157,7 @@ function onChevronClick(event: MouseEvent, tenant: TenantView): void {
 
 // The start entry is a placeholder; its name follows the language.
 function pathLabel(tenant: TenantView): string {
-  return tenant.Id === 'start' ? i18n.t('tenantSelect.start') : tenant.Name;
+  return tenant.Id === 'start' ? i18n.t('tenantSelect.start') : resolveTenantText(tenant.Name, i18n.locale);
 }
 
 setupBrowser();
@@ -212,6 +212,7 @@ onDestroy(() => {
     {#each tenants as tenant (tenant.Id)}
       {@const disabled = tenant.Enabled === false || tenant.Locked}
       {@const subTenants = subTenantCounts[tenant.Id] ?? 0}
+      {@const description = resolveTenantText(tenant.Description, i18n.locale)}
       <div
         class="tenant-row"
         class:tenant-row--disabled={disabled}
@@ -225,9 +226,9 @@ onDestroy(() => {
         </span>
 
         <div class="tenant-text">
-          <div class="tenant-name">{tenant?.Name}</div>
-          {#if tenant.Description}
-            <div class="tenant-description">{tenant.Description}</div>
+          <div class="tenant-name">{resolveTenantText(tenant?.Name, i18n.locale)}</div>
+          {#if description}
+            <div class="tenant-description">{description}</div>
           {/if}
         </div>
 
