@@ -35,7 +35,7 @@
     "vite": "^8.2.2"
   },
   "dependencies": {
-    "@audako/core": "^3.3.0",
+    "@audako/core": "^3.4.0",
     "reflect-metadata": "^0.1.13",
     "rxjs": "^7.5.6",
     "tsyringe": "^4.7.0",
